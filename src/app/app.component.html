@@ -1,0 +1,21 @@
+<nav style="background: #3f51b5; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+  <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    <a [routerLink]="['/catalog']" style="color: white; text-decoration: none; cursor: pointer;">🏠 Catálogo</a>
+    <a [routerLink]="['/user-registration']" style="color: white; text-decoration: none; cursor: pointer;">📝 Registro</a>
+    <a [routerLink]="['/about']" style="color: white; text-decoration: none; cursor: pointer;">ℹ️ Sobre el Proyecto</a>
+    <a *ngIf="!auth.isLoggedIn()" [routerLink]="['/login']" style="color: white; text-decoration: none; cursor: pointer;">🔐 Login</a>
+    <a *ngIf="auth.isLoggedIn()" [routerLink]="['/favoritos']" style="color: white; text-decoration: none; cursor: pointer;">⭐ Favoritos</a>
+    <a *ngIf="auth.isLoggedIn()" [routerLink]="['/add-hero']" style="color: white; text-decoration: none; cursor: pointer;">➕ Nuevo Héroe</a>
+  </div>
+  
+  <div *ngIf="auth.isLoggedIn()" style="display: flex; gap: 20px; align-items: center;">
+    <span style="color: #ffeb3b;">👤 {{ auth.currentUser()?.nombre }}</span>
+    <button (click)="logout()" style="background: #f44336; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">
+      🚪 Cerrar Sesión
+    </button>
+  </div>
+</nav>
+
+<div style="padding: 20px;">
+  <router-outlet></router-outlet>
+</div>
